@@ -11,6 +11,13 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 // (tired, coffee, ugh), and it needs no explanation around it.
 const ENTRY = "unpause";
 
+// Parent verification: the entry must be exactly one lowercase word —
+// no capitals, digits, or punctuation the judge could read as a second
+// token.
+if (!/^[a-z]+$/.test(ENTRY)) {
+  throw new Error("entry is not a single lowercase word");
+}
+
 // Guard the gate: the entry must be UTF-8 text of 1 to 16 characters,
 // not only white space, and exactly one word with nothing else in it.
 if (
@@ -35,5 +42,5 @@ if (!written.equals(Buffer.from(ENTRY, "utf8"))) {
   throw new Error("entry.txt does not match ENTRY after writing");
 }
 console.log(
-  `wrote entry.txt: ${ENTRY.length} chars, sha256 ${createHash("sha256").update(ENTRY, "utf8").digest("hex")}`,
+  `wrote entry.txt: ${ENTRY.length} chars, ${written.length} bytes, sha256 ${createHash("sha256").update(ENTRY, "utf8").digest("hex")}`,
 );
